@@ -1,129 +1,157 @@
+<!--
 ======================================================================
-PROJECT AI 2027 | DAY 01: AI AND PYTHON FUNDAMENTALS
+-->
+# PROJECT AI 2027 | DAY 01: AI AND PYTHON FUNDAMENTALS
+
+<!--
 ======================================================================
-Planned date: 01 January 2027 (you may start earlier)
-Level: Absolute beginner
-Core study time: 8 hours; optional extra practice: up to 2 hours
-Prerequisites: Basic computer usage and arithmetic, nothing about AI.
-Goal: Explain fundamental AI concepts, write small Python programs,
+-->
+Planned date: 01 January 2027 (you may start earlier)  
+Level: Absolute beginner  
+Core study time: 8 hours; optional extra practice: up to 2 hours  
+Prerequisites: Basic computer usage and arithmetic, nothing about AI.  
+Goal: Explain fundamental AI concepts, write small Python programs,  
       and build a rule-based conversational assistant independently.
 
-HOW TO USE THIS NOTEBOOK
+## HOW TO USE THIS NOTEBOOK
+<!--
 -----------------------
+-->
 This is a plain UTF-8 text lesson for GitHub and offline revision.
 Work through the sections in sequence. Read, predict what the examples
 will do, type them yourself, run them, change a value, and explain the
 result. Do not simply copy the code. Complete the exercises before
 reading their solutions.
 
-TABLE OF CONTENTS
+## TABLE OF CONTENTS
+<!--
 -----------------
-00. Setup and prerequisite checklist
-01. Intelligence and AI: simple and technical definitions
-02. Evolution, types and capabilities of AI
-03. AI vs ML vs DL vs Data Science
-04. Rules, search, knowledge and learning
-05. Generative, discriminative and agentic AI
-06. Applications, lifecycle, limits and ethics
-07. Python setup, interpreter and first program
-08. Variables, types and conversion
-09. Operators and expressions
-10. Input, output and strings
-11. Conditions and Boolean logic
-12. Loops and range
-13. Lists, tuples, sets, dictionaries
-14. Comprehensions and beginner debugging
-15. Practice lab: 15 exercises
-16. Mini-project: Rule-based assistant
-17. Exercise solutions
-18. Interview questions and self-assessment
-19. Revision, repository and references
+-->
+- [00. Setup and prerequisite checklist](#section-00)
+- [01. Intelligence and AI: simple and technical definitions](#section-01)
+- [02. Evolution, types and capabilities of AI](#section-02)
+- [03. AI vs ML vs DL vs Data Science](#section-03)
+- [04. Rules, search, knowledge and learning](#section-04)
+- [05. Generative, discriminative and agentic AI](#section-05)
+- [06. Applications, lifecycle, limits and ethics](#section-06)
+- [07. Python setup, interpreter and first program](#section-07)
+- [08. Variables, types and conversion](#section-08)
+- [09. Operators and expressions](#section-09)
+- [10. Input, output and strings](#section-10)
+- [11. Conditions and Boolean logic](#section-11)
+- [12. Loops and range](#section-12)
+- [13. Lists, tuples, sets, dictionaries](#section-13)
+- [14. Comprehensions and beginner debugging](#section-14)
+- [15. Practice lab: 15 exercises](#section-15)
+- [16. Mini-project: Rule-based assistant](#section-16)
+- [17. Exercise solutions](#section-17)
+- [18. Interview questions and self-assessment](#section-18)
+- [19. Revision, repository and references](#section-19)
 
+<!--
 ======================================================================
-00. PREREQUISITES AND DAILY SCHEDULE
-======================================================================
+-->
 
-KNOWLEDGE CHECK
-[ ] I can create a folder and save a file.
-[ ] I know basic arithmetic (+, -, multiplication and division).
-[ ] I can follow instructions in a terminal.
+<a name="section-00"></a>
+
+## 00. PREREQUISITES AND DAILY SCHEDULE
+
+<!--
+======================================================================
+-->
+
+### KNOWLEDGE CHECK
+
+- [ ] I can create a folder and save a file.
+- [ ] I know basic arithmetic (+, -, multiplication and division).
+- [ ] I can follow instructions in a terminal.
 No calculus, ML, API, GPU or advanced programming knowledge needed.
 
-SOFTWARE CHECK
-[ ] Python (a compatible, supported version; 3.12 is a reasonable
+### SOFTWARE CHECK
+
+- [ ] Python (a compatible, supported version; 3.12 is a reasonable
     starting choice for this course).
-[ ] VS Code and Microsoft Python extension.
-[ ] Optional: VS Code Jupyter extension and JupyterLab for notebooks.
-[ ] Git; a GitHub account if you want to publish your notes.
-[ ] A web browser for documentation.
+- [ ] VS Code and Microsoft Python extension.
+- [ ] Optional: VS Code Jupyter extension and JupyterLab for notebooks.
+- [ ] Git; a GitHub account if you want to publish your notes.
+- [ ] A web browser for documentation.
 Do not install CUDA, Docker, Ollama, PyTorch or paid API services for Day 1.
 
-Official download pages:
-Python: https://www.python.org/downloads/
-VS Code: https://code.visualstudio.com/download
-Git: https://git-scm.com/downloads
-GitHub: https://github.com/
-Optional online notebook: https://colab.research.google.com/
+**Official download pages:**  
+Python: https://www.python.org/downloads/  
+VS Code: https://code.visualstudio.com/download  
+Git: https://git-scm.com/downloads  
+GitHub: https://github.com/  
+Optional online notebook: https://colab.research.google.com/  
 
-Windows setup:
+**Windows setup:**  
 1. Install Python from its official website using the appropriate
    installer or manager for your operating system. Open a new terminal.
 2. Install VS Code. Open Extensions. Search for "Python" by Microsoft.
 3. Open the terminal in VS Code (Terminal > New Terminal).
-4. Enter these commands one at a time:
-   python --version
-   python -m pip --version
-   git --version
+4. Enter these commands one at a time:  
+   `   python --version`  
+   `   python -m pip --version`  
+   `   git --version`  
    If python is not recognized, try py --version on Windows, or
    python3 --version on macOS/Linux. Use the working interpreter command
    in the examples below if it differs from python.
-5. Create a learning folder:
-   mkdir AI-Engineering-Journey-2027
-   cd AI-Engineering-Journey-2027
-   mkdir Day-01-AI-and-Python
-   cd Day-01-AI-and-Python
+5. Create a learning folder:  
+   `   mkdir AI-Engineering-Journey-2027`  
+   `   cd AI-Engineering-Journey-2027`  
+   `   mkdir Day-01-AI-and-Python`  
+   `   cd Day-01-AI-and-Python`  
 6. Optional but good practice: create a separate Python environment.
-   python -m venv .venv
+   `   python -m venv .venv`  
 
-   Activate on Windows PowerShell:
-   .\.venv\Scripts\Activate.ps1
-   On Windows Command Prompt:
-   .venv\Scripts\activate.bat
-   On macOS/Linux:
-   source .venv/bin/activate
+**   Activate on Windows PowerShell:**  
+   `   .\.venv\Scripts\Activate.ps1`  
+   On Windows Command Prompt:  
+   `   .venv\Scripts\activate.bat`  
+   On macOS/Linux:  
+   `   source .venv/bin/activate`  
 
    If PowerShell blocks activation, do not weaken system-wide security
    settings. You can use the Command Prompt method or select the
-   .venv interpreter in VS Code and run its Python directly:
-   .\.venv\Scripts\python.exe --version
+   .venv interpreter in VS Code and run its Python directly:  
+   `   .\.venv\Scripts\python.exe --version`  
 7. In VS Code, open your folder. Select Python: Select Interpreter
    from the Command Palette if needed. Choose your .venv interpreter.
-8. Create hello.py, type print("Hello, AI!"), save, and run:
-   python hello.py
+8. Create hello.py, type print("Hello, AI!"), save, and run:  
+   `   python hello.py`  
    Expected: Hello, AI!
 
 Day 1 uses Python's standard built-in features, so third-party packages
-are not required. If you choose a local notebook, install only:
+are not required. If you choose a local notebook, install only:  
    python -m pip install jupyterlab ipykernel
    jupyter lab
-A browser opens; create a Python notebook and execute a cell:
+A browser opens; create a Python notebook and execute a cell:  
    print("Hello, AI!")
 
 If local installation is not ready, use Google Colab and make a
 notebook. Colab requires internet access. Save/download it before
 ending a session. Do not put private data or credentials in notebooks.
 
-CORE SESSIONS
-Setup: 30 min | AI fundamentals: 2 h | Python: 2.5 h
-Exercises: 1.5 h | Mini-project: 1 h | Revision: 30 min
+### CORE SESSIONS
+
+Setup: 30 min | AI fundamentals: 2 h | Python: 2.5 h  
+Exercises: 1.5 h | Mini-project: 1 h | Revision: 30 min  
 Take breaks outside these hours. If a prerequisite is unclear, slow
 down and revise instead of treating a timetable as a deadline.
 
+<!--
 ======================================================================
-01. WHAT IS INTELLIGENCE? WHAT IS AI?
-======================================================================
+-->
 
-Baby explanation:
+<a name="section-01"></a>
+
+## 01. WHAT IS INTELLIGENCE? WHAT IS AI?
+
+<!--
+======================================================================
+-->
+
+**Baby explanation:**  
 Imagine a child who sees several cats and dogs and eventually starts
 recognizing new ones. The child has picked up useful patterns from
 experience. An image classifier can also learn patterns from labeled
@@ -138,7 +166,7 @@ Artificial Intelligence (AI) is a field of computer science that
 develops systems capable of tasks associated with intelligence,
 including perception, language, planning, reasoning and learning.
 
-Examples of tasks:
+**Examples of tasks:**  
 - Recognize objects in photographs (perception).
 - Predict whether an email may be spam (classification).
 - Find a route through a map (search/planning).
@@ -150,18 +178,22 @@ Important: AI is not one software package, not necessarily a robot,
 and not necessarily a conscious mind. A software system can exhibit
 useful behavior without having human-like understanding.
 
-Traditional programming:
+**Traditional programming:**  
 A developer writes rules. Data flows through a program to produce
 an output. Example: if marks >= 40, return "Pass".
 
-Supervised machine learning:
+**Supervised machine learning:**  
 During training, data and target labels are used by an algorithm
 to estimate a model's parameters. During inference, the trained
 model processes new data and predicts an output.
 
+
+```text
     TRADITIONAL: data + rules -> program -> result
     ML TRAINING: examples + labels -> algorithm -> fitted model
     ML INFERENCE: new example -> fitted model -> prediction
+```
+
 
 ![Traditional programming and machine-learning training and prediction](../Assests/traditional-programming-vs-machine-learning.png)
 
@@ -169,24 +201,38 @@ A fixed rule can be the better solution when a reliable rule already
 exists. You do not need a model for everything.
 
 Tiny example: classify in Python using a fixed rule.
-PYTHON_EXAMPLE
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 marks = 65
 if marks >= 40:
     print("Pass")
 else:
     print("Fail")
-END_PYTHON_EXAMPLE
-Output: Pass
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+`Output: Pass`  
 This is ordinary programmed logic, not trained machine learning.
 
 Checkpoint: Could you explain the difference between writing a rule
 and learning a model from data?
 
+<!--
 ======================================================================
-02. EVOLUTION AND TYPES OF AI
-======================================================================
+-->
 
-A short historical overview (a simplified timeline, not every event):
+<a name="section-02"></a>
+
+## 02. EVOLUTION AND TYPES OF AI
+
+<!--
+======================================================================
+-->
+
+**A short historical overview (a simplified timeline, not every event):**  
 - 1950s: foundational work on computation and machine intelligence;
   Alan Turing's imitation game and early symbolic AI.
 - Mid-to-late 20th century: search, logic, game-playing programs and
@@ -201,7 +247,7 @@ A short historical overview (a simplified timeline, not every event):
 - 2020s: wider adoption of generative models, multimodal systems
   and tool-enabled AI applications.
 
-Categories by capability:
+**Categories by capability:**  
 1. Narrow or task-focused AI (ANI): systems intended for a specific
    task or family of tasks. Examples: a spam classifier, recommender,
    language model or vision model. Broad general-purpose models can
@@ -215,7 +261,7 @@ Categories by capability:
    AI substantially exceeding human abilities across broad domains.
    It is not a confirmed technology we will install in this course.
 
-Educational categories sometimes used for AI behavior:
+**Educational categories sometimes used for AI behavior:**  
 - Reactive systems: respond to current state.
 - Limited-memory systems: use previous observations or stored context.
 - Theory-of-mind and self-aware AI: research or speculative concepts;
@@ -224,9 +270,17 @@ These are not a universal engineering taxonomy.
 
 CHECKPOINT: Modern generative AI, AGI and ASI are not synonyms.
 
+<!--
 ======================================================================
-03. AI VS ML VS DL VS DATA SCIENCE
+-->
+
+<a name="section-03"></a>
+
+## 03. AI VS ML VS DL VS DATA SCIENCE
+
+<!--
 ======================================================================
+-->
 
 AI = the larger field of building systems that perform intelligent
      tasks, including both rule-based and learning-based approaches.
@@ -238,6 +292,8 @@ Data Science = an overlapping field concerned with collecting,
      cleaning, analyzing, visualizing and interpreting data; it
      often uses statistics and ML but is not simply a subset of AI.
 
+
+```text
     +------------------------- AI --------------------------+
     |   symbolic logic, search, rule-based systems          |
     |   +-------------------- ML ------------------------+ |
@@ -247,12 +303,14 @@ Data Science = an overlapping field concerned with collecting,
     |   |  +------------------------------------------+  | |
     |   +------------------------------------------------+ |
     +------------------------------------------------------+
+```
+
 
 ![Artificial intelligence, machine learning and deep learning hierarchy](../Assests/ai-ml-deep-learning-hierarchy.png)
 
     Data science overlaps with ML and includes non-AI analysis.
 
-Core vocabulary:
+**Core vocabulary:**  
 Data: recorded observations (numbers, text, images, audio).
 Dataset: collection of observations.
 Feature: an input attribute used by a model; e.g., house size.
@@ -267,7 +325,7 @@ Prediction: model estimate, not a guaranteed fact.
 Loss: a measure of prediction error used during training.
 Evaluation: measure performance on appropriate unseen examples.
 
-Three important learning paradigms:
+**Three important learning paradigms:**  
 - Supervised learning: training examples have targets. Predict a
   category (classification) or numeric quantity (regression).
 - Unsupervised learning: examples lack the specific target labels
@@ -277,48 +335,66 @@ Three important learning paradigms:
 Self-supervised learning creates training targets from the data
 itself, e.g., predicting missing or next tokens. We revisit this.
 
-Scenario:
+**Scenario:**  
 Predicting house price -> regression.
 Predicting spam or not spam -> classification.
 Grouping customers by patterns -> clustering.
 Learning game decisions from rewards -> reinforcement learning.
 
+<!--
 ======================================================================
-04. SYMBOLIC AI, SEARCH, KNOWLEDGE AND LEARNING
+-->
+
+<a name="section-04"></a>
+
+## 04. SYMBOLIC AI, SEARCH, KNOWLEDGE AND LEARNING
+
+<!--
 ======================================================================
+-->
 
 Symbolic AI: represent concepts and rules explicitly.
-Example knowledge:
+Example knowledge:  
   A triangle is a polygon.
   If an object is a triangle, infer that it is a polygon.
 Advantages: rules can be inspected and explained.
 Limitations: human-written rules are difficult to scale to messy,
 ambiguous situations.
 
-A rule-based system has:
+**A rule-based system has:**  
 - A knowledge base (facts and rules).
 - A mechanism to match/apply rules.
 - Inputs and outputs.
-Example:
-PYTHON_EXAMPLE
+Example:  
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 shape = "triangle"
 if shape == "triangle":
     print("A triangle is a polygon.")
-END_PYTHON_EXAMPLE
-Output: A triangle is a polygon.
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+`Output: A triangle is a polygon.`  
 
 Learning-based AI: estimate useful representations or behavior
 from data. Often more flexible than fixed rules on complex data,
 but quality depends on data, training and evaluation. A hybrid
 system may combine a learned model with fixed business rules.
 
-Search:
-You stand at A and want to reach E through a small network:
+**Search:**  
+You stand at A and want to reach E through a small network:  
+
+```text
        A
       / \
      B   C
      |   |
      D   E
+```
+
 A search algorithm explores candidate states to find a goal.
 - State: current situation (e.g., A).
 - Action: change state (e.g., travel from A to B).
@@ -334,7 +410,7 @@ appropriate conditions on the heuristic and implementation it can
 find an optimal path. We are not implementing A* today.
 A heuristic is a useful estimate that guides a search, not a guarantee.
 
-Knowledge representation:
+**Knowledge representation:**  
 - Rules: IF condition THEN conclusion.
 - Graphs: entities connected by relationships.
 - Facts: a statement about an entity.
@@ -346,9 +422,17 @@ logical facts.
 Optional trace exercise: using left-before-right expansion, what
 order would BFS visit A, B, C, D, E? Answer: A, B, C, D, E.
 
+<!--
 ======================================================================
-05. GENERATIVE AI, DISCRIMINATIVE AI AND AGENTIC AI
+-->
+
+<a name="section-05"></a>
+
+## 05. GENERATIVE AI, DISCRIMINATIVE AI AND AGENTIC AI
+
+<!--
 ======================================================================
+-->
 
 Discriminative models generally learn to predict labels or outcomes
 from inputs, often directly modeling a conditional distribution or
@@ -358,7 +442,7 @@ new samples or content. Example: a language model generating a reply.
 These categories describe modeling approaches; generative models
 can also be used for classification.
 
-Examples:
+**Examples:**  
 - Binary classification: email -> spam label.
 - Regression: house features -> estimated price.
 - Text generation: prompt -> generated response.
@@ -383,17 +467,25 @@ Example: a research assistant searches an approved document store,
 reads results, drafts a summary and checks citations. A system that
 changes external data should require appropriate authorization.
 
-Terminology:
+**Terminology:**  
 AI assistant = helps a person with tasks, broad label.
 AI agent = can make bounded decisions or execute steps toward goals.
 Workflow = sequence of coordinated operations; it may be deterministic.
 Do not grant agents unlimited tool access or indefinite execution.
 
+<!--
 ======================================================================
-06. AI APPLICATIONS, LIFECYCLE, LIMITS AND ETHICS
-======================================================================
+-->
 
-Applications and examples:
+<a name="section-06"></a>
+
+## 06. AI APPLICATIONS, LIFECYCLE, LIMITS AND ETHICS
+
+<!--
+======================================================================
+-->
+
+**Applications and examples:**  
 Education: practice and tutoring support; verify explanations.
 Business: document processing, search, customer support.
 Software: code assistance; review and test all output.
@@ -402,7 +494,7 @@ Finance: detecting anomalies; validate fairness and reliability.
 Transport: route planning and perception assistance.
 Accessibility: captions, transcription and assistive interfaces.
 
-Typical AI development lifecycle:
+**Typical AI development lifecycle:**  
 1. Define the real problem and measurable success criteria.
 2. Obtain lawful, relevant data with appropriate permission.
 3. Explore and clean the data; document limitations.
@@ -414,7 +506,7 @@ Typical AI development lifecycle:
 9. Deploy, monitor performance and maintain the system.
 10. Update or roll back safely if quality degrades.
 
-Limitations:
+**Limitations:**  
 - Hallucinations: generated claims can be plausible but wrong.
 - Bias: data or design choices can lead to unfair outputs.
 - Distribution shift: new data differs from the training data.
@@ -427,7 +519,7 @@ Limitations:
 - Compute, latency, memory, and cost constraints.
 - Model results are not proof of understanding or correctness.
 
-Responsible AI principles:
+**Responsible AI principles:**  
 Accuracy, fairness, transparency about limitations, privacy,
 security, accountability and human oversight appropriate to risk.
 Protect API keys and private files. Test with representative data.
@@ -437,9 +529,17 @@ A human must retain appropriate control over consequential actions.
 CHECKPOINT: You create a chatbot that gives a confident false answer.
 Is confidence evidence of truth? No. Check against trustworthy evidence.
 
+<!--
 ======================================================================
-07. PYTHON: YOUR FIRST PROGRAM
+-->
+
+<a name="section-07"></a>
+
+## 07. PYTHON: YOUR FIRST PROGRAM
+
+<!--
 ======================================================================
+-->
 
 Why Python?
 Its readable syntax and ecosystem make it popular for AI and data
@@ -457,37 +557,64 @@ and associated metadata; it can also contain outputs.
 In a terminal use python file.py. In a notebook run a cell.
 In notebooks execution order matters; restart/run all to check.
 
-PYTHON_EXAMPLE
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 print("Hello, world!")
 print("Welcome to Project AI 2027")
-END_PYTHON_EXAMPLE
-Output:
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+Output:  
+
+```text
 Hello, world!
 Welcome to Project AI 2027
+```
 
-Explanation:
+
+**Explanation:**  
 print is a built-in function (a named reusable operation).
 Parentheses contain what we want to display.
 Quotes mark a string (text).
 Each print above writes a line, by default ending in a newline.
 
-Comments:
-PYTHON_EXAMPLE
+**Comments:**  
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 # This is a comment. Python ignores it as an instruction.
 print("I am learning Python")  # This comment is on the same line.
-END_PYTHON_EXAMPLE
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
 
 Indentation groups statements in Python. Use four spaces per
 indentation level and avoid mixing tabs and spaces.
 
+<!--
 ======================================================================
-08. VARIABLES, DATA TYPES AND CONVERSIONS
+-->
+
+<a name="section-08"></a>
+
+## 08. VARIABLES, DATA TYPES AND CONVERSIONS
+
+<!--
 ======================================================================
+-->
 
 A variable is a name referring to an object/value, like a labeled
 container in a simplified analogy. Assignment uses =, not ==.
 
-PYTHON_EXAMPLE
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 name = "Pranshu"
 age = 21
 learning_hours = 8.0
@@ -498,11 +625,14 @@ print(age)
 print(type(name))
 print(type(learning_hours))
 print(type(is_learning))
-END_PYTHON_EXAMPLE
-Expected: Pranshu, 21, <class 'str'>, <class 'float'>, <class 'bool'>
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+`Expected: Pranshu, 21, <class 'str'>, <class 'float'>, <class 'bool'>`  
 on separate lines. Example age is illustrative, not a claim about you.
 
-Types:
+**Types:**  
 int   whole numbers: 42, -5
 float decimal/floating-point values: 3.14; not all decimals are exact
 str   text: "AI"
@@ -522,18 +652,27 @@ digits and underscores, do not start with a digit, avoid keywords.
 Good: total_marks, model_name.
 Bad: 1name, total marks, class (keyword).
 
-Assignment vs equality:
-PYTHON_EXAMPLE
+**Assignment vs equality:**  
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 x = 5
 print(x == 5)
 x = x + 2
 print(x)
-END_PYTHON_EXAMPLE
-Output: True, then 7.
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+`Output: True, then 7.`  
 x = x + 2 reads the old value, adds 2 and reassigns x.
 
-Conversions:
-PYTHON_EXAMPLE
+**Conversions:**  
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 text_number = "25"
 number = int(text_number)
 temperature = float("36.5")
@@ -542,23 +681,41 @@ print(number + 5)
 print(temperature)
 print(label + " points")
 print(bool(0), bool(1), bool("False"))
-END_PYTHON_EXAMPLE
-Output:
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+Output:  
+
+```text
 30
 36.5
 100 points
 False True True
+```
+
 A non-empty string is truthy even if its text says "False".
 int("hello") raises ValueError; it is not a valid integer string.
 Use .strip() before checking an input string if whitespace matters.
 Advanced input validation and exceptions are taught on Day 2.
 
+<!--
 ======================================================================
-09. OPERATORS AND EXPRESSIONS
-======================================================================
+-->
 
-Arithmetic:
-PYTHON_EXAMPLE
+<a name="section-09"></a>
+
+## 09. OPERATORS AND EXPRESSIONS
+
+<!--
+======================================================================
+-->
+
+**Arithmetic:**  
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 a = 10
 b = 3
 print(a + b)  # addition: 13
@@ -568,12 +725,15 @@ print(a / b)  # true division: 3.3333333333333335
 print(a // b) # floor division: 3
 print(a % b)  # remainder: 1
 print(a ** b) # exponentiation: 1000
-END_PYTHON_EXAMPLE
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
 
 // rounds toward negative infinity, not just toward zero.
 Division by zero raises ZeroDivisionError.
 Precedence: parentheses help explicitly structure computations.
-2 + 3 * 4 = 14; (2 + 3) * 4 = 20.
+`2 + 3 * 4 = 14; (2 + 3) * 4 = 20.`  
 Use = for assignment, += -= *= to update an existing value.
 
 Comparison operators: ==, !=, <, >, <=, >=.
@@ -584,7 +744,10 @@ to check for the special None object.
 Bitwise operators (&, |, ^, ~, <<, >>) operate on integer bits;
 they are not required today and not interchangeable with and/or.
 
-PYTHON_EXAMPLE
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 age = 20
 has_id = True
 print(age >= 18)
@@ -592,33 +755,53 @@ print(age >= 18 and has_id)
 print(age < 18 or has_id)
 print(not has_id)
 print("AI" in "I learn AI")
-END_PYTHON_EXAMPLE
-Expected: True, True, True, False, True (one per line).
+```
 
+<sub>END_PYTHON_EXAMPLE</sub>
+
+`Expected: True, True, True, False, True (one per line).`  
+
+<!--
 ======================================================================
-10. INPUT, OUTPUT AND STRINGS
+-->
+
+<a name="section-10"></a>
+
+## 10. INPUT, OUTPUT AND STRINGS
+
+<!--
 ======================================================================
+-->
 
 input() reads a line of text and returns a string.
-Run this interactive example in a terminal or notebook:
-PYTHON_INTERACTIVE
+Run this interactive example in a terminal or notebook:  
+
+<sub>PYTHON_INTERACTIVE</sub>
+
+```python
 name = input("Enter your name: ").strip()
 hours = int(input("How many hours will you study? "))
 print(f"Hello, {name}! You planned {hours} hours.")
-END_PYTHON_INTERACTIVE
+```
+
+<sub>END_PYTHON_INTERACTIVE</sub>
+
 Sample input: Pranshu, then 8.
-Expected: Hello, Pranshu! You planned 8 hours.
+`Expected: Hello, Pranshu! You planned 8 hours.`  
 If the numeric input is not a valid integer, conversion fails.
 We will handle such errors systematically on Day 2.
 
-f-strings:
+**f-strings:**  
 f"Hello {name}" evaluates expressions in braces.
 print can accept multiple values; sep controls the separator
 and end controls the text inserted at the end.
 
 Strings are ordered sequences of Unicode characters (code points).
 Python string indices start at zero.
-PYTHON_EXAMPLE
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 word = "Python"
 print(word[0])      # P
 print(word[-1])     # n
@@ -627,13 +810,19 @@ print(word[2:])     # thon
 print(word[:4])     # Pyth
 print(word[::-1])   # nohtyP
 print(len(word))    # 6
-END_PYTHON_EXAMPLE
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
 Slice [start:stop:step] includes start, excludes stop.
 Indexing outside the string raises IndexError.
 Strings are immutable (you cannot set word[0] = "J").
 Methods usually return a new string.
 
-PYTHON_EXAMPLE
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 message = "  Hello, AI!  "
 clean = message.strip()
 print(clean)
@@ -644,8 +833,13 @@ print("one two three".split())
 print("-".join(["AI", "ML", "DL"]))
 print(clean.startswith("Hello"))
 print(clean.find("AI"))
-END_PYTHON_EXAMPLE
-Output:
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+Output:  
+
+```text
 Hello, AI!
 hello, ai!
 HELLO, AI!
@@ -654,20 +848,33 @@ Hello, Python!
 AI-ML-DL
 True
 7
+```
+
 find returns -1 if the substring is absent.
 Escapes: \n = newline; \t = tab; \\ represents a backslash.
 For text input from the assistant, .strip().lower() is useful.
 It removes outer whitespace and normalizes case, but does not
 understand meaning, punctuation variations or synonyms.
 
+<!--
 ======================================================================
-11. CONDITIONS (IF, ELIF, ELSE)
+-->
+
+<a name="section-11"></a>
+
+## 11. CONDITIONS (IF, ELIF, ELSE)
+
+<!--
 ======================================================================
+-->
 
 A condition allows a program to choose an action.
 Baby analogy: if it is raining, take an umbrella; otherwise don't.
 
-PYTHON_EXAMPLE
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 marks = 78
 if marks >= 90:
     print("Excellent")
@@ -677,12 +884,18 @@ elif marks >= 40:
     print("Pass")
 else:
     print("Needs practice")
-END_PYTHON_EXAMPLE
-Output: Very good
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+`Output: Very good`  
 Python tests branches in order and runs the first true branch.
 Indentation identifies the code belonging to each branch.
 
-PYTHON_EXAMPLE
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 number = 8
 if number > 0:
     if number % 2 == 0:
@@ -691,7 +904,10 @@ if number > 0:
         print("Positive odd number")
 else:
     print("Not positive")
-END_PYTHON_EXAMPLE
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
 
 Nested conditions are possible but keep logic simple.
 Truthy: most nonzero numbers and non-empty containers/strings.
@@ -702,73 +918,123 @@ conditions use the truthiness of the result.
 Checkpoint: what changes if an elif branch is tested before a more
 specific condition? It may capture inputs before the specific branch.
 
+<!--
 ======================================================================
-12. LOOPS AND RANGE
+-->
+
+<a name="section-12"></a>
+
+## 12. LOOPS AND RANGE
+
+<!--
 ======================================================================
+-->
 
 A loop repeats instructions. AI applications often process many
 records, batches or user requests; loops are fundamental.
 
-For loop (iterate over items):
-PYTHON_EXAMPLE
+**For loop (iterate over items):**  
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 for i in range(1, 6):
     print(i)
-END_PYTHON_EXAMPLE
-Output: 1, 2, 3, 4, 5 on separate lines.
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+`Output: 1, 2, 3, 4, 5 on separate lines.`  
 range(start, stop, step): stop is excluded.
 range(5) gives 0, 1, 2, 3, 4; range(5, 0, -1) counts down.
 
-PYTHON_EXAMPLE
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 total = 0
 for n in range(1, 6):
     total += n
 print(total)
-END_PYTHON_EXAMPLE
-Output: 15
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+`Output: 15`  
 Trace: total = 0 -> 1 -> 3 -> 6 -> 10 -> 15.
 This is an accumulator variable.
 
-While loop (repeat while a condition is true):
-PYTHON_EXAMPLE
+**While loop (repeat while a condition is true):**  
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 count = 1
 while count <= 3:
     print(count)
     count += 1
-END_PYTHON_EXAMPLE
-Output: 1, 2, 3
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+`Output: 1, 2, 3`  
 If you forget the update, the condition can remain true forever.
 Use Ctrl+C in a terminal to interrupt an accidental infinite loop.
 
 break stops the nearest loop. continue skips the current iteration.
-PYTHON_EXAMPLE
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 for n in range(1, 8):
     if n == 3:
         continue
     if n == 6:
         break
     print(n)
-END_PYTHON_EXAMPLE
-Output: 1, 2, 4, 5 on separate lines.
+```
 
-Nested loops:
-PYTHON_EXAMPLE
+<sub>END_PYTHON_EXAMPLE</sub>
+
+`Output: 1, 2, 4, 5 on separate lines.`  
+
+**Nested loops:**  
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 for row in range(1, 3):
     for column in range(1, 4):
         print(row, column)
-END_PYTHON_EXAMPLE
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
 There are 2 * 3 = 6 prints. This matters for thinking about efficiency.
 
+<!--
 ======================================================================
-13. COLLECTIONS: LISTS, TUPLES, SETS AND DICTIONARIES
+-->
+
+<a name="section-13"></a>
+
+## 13. COLLECTIONS: LISTS, TUPLES, SETS AND DICTIONARIES
+
+<!--
 ======================================================================
+-->
 
 Choose a list for a sequence you want to change.
 Choose a tuple for a fixed sequence.
 Choose a set for uniqueness or membership operations.
 Choose a dictionary for looking up values by keys.
 
-LIST
-PYTHON_EXAMPLE
+### LIST
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 scores = [80, 65, 90]
 print(scores[0])
 scores.append(75)
@@ -779,8 +1045,13 @@ print(sum(scores))
 print(min(scores), max(scores))
 print(sorted(scores))
 print(scores)
-END_PYTHON_EXAMPLE
-Output:
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+Output:  
+
+```text
 80
 [80, 70, 90, 75]
 4
@@ -788,12 +1059,17 @@ Output:
 70 90
 [70, 75, 80, 90]
 [80, 70, 90, 75]
+```
+
 
 Other useful methods: extend, insert, remove, pop, sort, reverse.
 remove(value) removes first matching item; pop(index) removes and
 returns an item. sort modifies the list; sorted returns a new list.
 Mutability matters: assignment can create an alias rather than copy.
-PYTHON_EXAMPLE
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 a = [1, 2]
 b = a
 b.append(3)
@@ -801,27 +1077,45 @@ print(a)
 c = a.copy()
 c.append(4)
 print(a, c)
-END_PYTHON_EXAMPLE
-Output:
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+Output:  
+
+```text
 [1, 2, 3]
 [1, 2, 3] [1, 2, 3, 4]
+```
+
 copy is shallow; nested objects may still be shared.
 
-TUPLE
-PYTHON_EXAMPLE
+### TUPLE
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 point = (3, 4)
 x, y = point
 print(x, y)
 print(point[0])
 single = (10,)
 print(type(single))
-END_PYTHON_EXAMPLE
-Output: 3 4, 3, <class 'tuple'> (separate lines).
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+`Output: 3 4, 3, <class 'tuple'> (separate lines).`  
 A tuple does not allow replacing an element. A tuple may contain
 mutable objects, whose own contents can still be changed.
 
-SET
-PYTHON_EXAMPLE
+### SET
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 topics = {"AI", "ML", "AI", "Python"}
 print(len(topics))
 topics.add("DL")
@@ -831,14 +1125,21 @@ b = {3, 4}
 print(sorted(a | b))
 print(sorted(a & b))
 print(sorted(a - b))
-END_PYTHON_EXAMPLE
-Output: 3, True, [1, 2, 3, 4], [3], [1, 2] (separate lines).
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+`Output: 3, True, [1, 2, 3, 4], [3], [1, 2] (separate lines).`  
 A set removes duplicates and supports union, intersection and
 difference. Sets have no indexing. Empty set: set(); {} is a dict.
 Set elements must be hashable (ordinary numbers, strings, etc.).
 
-DICTIONARY
-PYTHON_EXAMPLE
+### DICTIONARY
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 student = {"name": "Pranshu", "day": 1, "completed": False}
 print(student["name"])
 student["completed"] = True
@@ -846,15 +1147,22 @@ student["topic"] = "AI"
 print(student.get("score", "Not graded"))
 for key, value in student.items():
     print(key, ":", value)
-END_PYTHON_EXAMPLE
-Output begins: Pranshu, then Not graded, then each key/value.
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+`Output begins: Pranshu, then Not graded, then each key/value.`  
 Dictionary keys are unique; assigning an existing key replaces
 its value. A missing key with square brackets raises KeyError;
 .get() can use a default. Modern Python dictionaries preserve
 insertion order, but use keys for lookups (not numeric positions).
 
-REAL AI DATA EXAMPLE
-PYTHON_EXAMPLE
+### REAL AI DATA EXAMPLE
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 examples = [
     {"text": "claim a prize", "label": "spam"},
     {"text": "meeting at noon", "label": "not_spam"},
@@ -862,54 +1170,91 @@ examples = [
 ]
 for example in examples:
     print(example["label"], "->", example["text"])
-END_PYTHON_EXAMPLE
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
 Each dictionary is one record; the list stores the dataset.
 This is a toy example and not enough data to train a reliable model.
 
-Useful iteration helpers:
-PYTHON_EXAMPLE
+**Useful iteration helpers:**  
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 names = ["AI", "ML", "DL"]
 for number, item in enumerate(names, start=1):
     print(number, item)
 values = [10, 20, 30]
 for name, value in zip(names, values):
     print(name, value)
-END_PYTHON_EXAMPLE
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
 enumerate provides an index and item; zip pairs items and stops
 at the shortest iterable by default.
 
+<!--
 ======================================================================
-14. COMPREHENSIONS AND DEBUGGING
+-->
+
+<a name="section-14"></a>
+
+## 14. COMPREHENSIONS AND DEBUGGING
+
+<!--
 ======================================================================
+-->
 
 A comprehension is a compact way to construct a collection.
 Start with a normal loop, then shorten if readability improves.
 
-PYTHON_EXAMPLE
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 squares = []
 for n in range(1, 6):
     squares.append(n * n)
 print(squares)
 print([n * n for n in range(1, 6)])
 print([n for n in range(1, 11) if n % 2 == 0])
-END_PYTHON_EXAMPLE
-Output:
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+Output:  
+
+```text
 [1, 4, 9, 16, 25]
 [1, 4, 9, 16, 25]
 [2, 4, 6, 8, 10]
+```
 
-PYTHON_EXAMPLE
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 words = ["AI", "ML", "Python", "AI"]
 print({word for word in words} == {"AI", "ML", "Python"})
 lengths = {word: len(word) for word in words}
 print(lengths)
-END_PYTHON_EXAMPLE
-Output:
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+Output:  
+
+```text
 True
 {'AI': 2, 'ML': 2, 'Python': 6}
+```
+
 Repeated dictionary keys receive the final assigned value.
 
-Common beginner errors:
+**Common beginner errors:**  
 - SyntaxError: missing quote, colon or invalid grammar.
 - IndentationError: inconsistent block indentation.
 - NameError: variable not defined or wrong capitalization.
@@ -920,7 +1265,7 @@ Common beginner errors:
 - KeyError: dictionary key does not exist.
 - ZeroDivisionError: attempt to divide by zero.
 
-Debugging method:
+**Debugging method:**  
 1. Read the last line of the traceback for the error type/message.
 2. Find the indicated source line.
 3. Inspect variable values using print(value, type(value)).
@@ -929,38 +1274,46 @@ Debugging method:
 6. Check expected output and boundary cases.
 Errors are feedback, not failure.
 
+<!--
 ======================================================================
-15. PRACTICE LAB: 15 INDEPENDENT EXERCISES
+-->
+
+<a name="section-15"></a>
+
+## 15. PRACTICE LAB: 15 INDEPENDENT EXERCISES
+
+<!--
 ======================================================================
+-->
 
 Create a folder exercises/ and one .py file per exercise. Each
 should run independently. Try before opening section 17.
 
-E01. Print your name, learning goal and favorite technology.
-E02. Store a topic, day number, study hours and completion status;
+- E01. Print your name, learning goal and favorite technology.
+- E02. Store a topic, day number, study hours and completion status;
      print each value along with its type.
-E03. Convert "120" to int and add 30. Convert 4.5 to str. Why is
+- E03. Convert "120" to int and add 30. Convert 4.5 to str. Why is
      "120" + "30" not 150?
-E04. For a=17, b=5 print sum, difference, product, quotient,
+- E04. For a=17, b=5 print sum, difference, product, quotient,
      floor quotient, remainder and power.
-E05. Read a first name and last name, trim whitespace, print a
+- E05. Read a first name and last name, trim whitespace, print a
      greeting using an f-string. Try a name containing spaces.
-E06. Given "  Artificial Intelligence  ", strip whitespace, make
+- E06. Given "  Artificial Intelligence  ", strip whitespace, make
      lowercase, print length and first 10 characters of cleaned text.
-E07. Read an integer and classify it as positive, negative or zero.
-E08. Read an integer and print even or odd, including negative inputs.
-E09. Given a score (0-100), print the grade using ordered conditions:
+- E07. Read an integer and classify it as positive, negative or zero.
+- E08. Read an integer and print even or odd, including negative inputs.
+- E09. Given a score (0-100), print the grade using ordered conditions:
      >=90 A, >=75 B, >=60 C, >=40 D, otherwise F. Reject values
      outside 0-100. Assume numeric input for today's assignment.
-E10. Print a multiplication table 1 through 10 for a given integer.
-E11. Sum 1 through 100 using a loop, not sum(); expected 5050.
-E12. Using [75, 80, 60, 90, 85], find average and highest score;
+- E10. Print a multiplication table 1 through 10 for a given integer.
+- E11. Sum 1 through 100 using a loop, not sum(); expected 5050.
+- E12. Using [75, 80, 60, 90, 85], find average and highest score;
      add 88; print number of scores >= 75 using a loop.
-E13. Given ["AI", "ML", "AI", "DL", "ML"], remove duplicates and
+- E13. Given ["AI", "ML", "AI", "DL", "ML"], remove duplicates and
      print the unique topics in alphabetical order.
-E14. Create a dictionary for a student with name and marks list;
+- E14. Create a dictionary for a student with name and marks list;
      calculate the average, add an "average" key, print all entries.
-E15. Use comprehensions to build even squares between 1 and 20
+- E15. Use comprehensions to build even squares between 1 and 20
      inclusive, and a dictionary mapping each of ["AI","ML","Python"]
      to its text length.
 
@@ -968,16 +1321,24 @@ Optional stretch: write a loop to reverse text without slicing;
 count occurrences of words using a dictionary; explain the
 difference between a set and a list when detecting duplicates.
 
+<!--
 ======================================================================
-16. MINI-PROJECT: RULE-BASED CHATBOT "AI BUDDY"
+-->
+
+<a name="section-16"></a>
+
+## 16. MINI-PROJECT: RULE-BASED CHATBOT "AI BUDDY"
+
+<!--
 ======================================================================
+-->
 
 Problem: Build a terminal assistant that responds to a limited
 set of study-related messages, explains known topics, and supports
 exit. This is a deterministic symbolic/rule-based demo, not a
 trained ML model or a real generative AI assistant.
 
-Requirements:
+**Requirements:**  
 - Show a greeting and available commands.
 - Normalize input by stripping whitespace and converting to lowercase.
 - Use a dictionary to store fixed responses.
@@ -986,15 +1347,18 @@ Requirements:
 - Provide a safe exit without calling external tools or APIs.
 - Optional: count answered questions.
 
-Plan:
+**Plan:**  
    START -> show greeting -> get input -> trim/lower
      -> if exit: END
      -> if empty: ask for text; repeat
      -> if known: print fixed response; repeat
      -> otherwise: acknowledge limit; repeat
 
-Save as rule_based_assistant.py:
-PYTHON_INTERACTIVE
+**Save as rule_based_assistant.py:**  
+
+<sub>PYTHON_INTERACTIVE</sub>
+
+```python
 responses = {
     "hello": "Hello! I am AI Buddy.",
     "what is ai": "AI is the field of building systems for intelligent tasks.",
@@ -1024,12 +1388,17 @@ while True:
         answered += 1
     else:
         print("AI Buddy: I do not know that. Type help for supported questions.")
-END_PYTHON_INTERACTIVE
+```
 
-Run:
-   python rule_based_assistant.py
+<sub>END_PYTHON_INTERACTIVE</sub>
 
-Sample interaction:
+
+**Run:**  
+   `   python rule_based_assistant.py`  
+
+**Sample interaction:**  
+
+```text
 AI Buddy: Welcome to your Day 1 study assistant!
 Type help for commands or exit to leave.
 You:   HELLO
@@ -1042,8 +1411,10 @@ You:
 AI Buddy: Please type a message.
 You: exit
 AI Buddy: Goodbye! I answered 2 known messages.
+```
 
-Line-by-line explanation:
+
+**Line-by-line explanation:**  
 responses maps exact normalized messages to fixed strings.
 answered begins at zero, tracking recognized messages (including help).
 while True keeps the loop active until a break.
@@ -1056,14 +1427,14 @@ For a known key, responses[user_message] retrieves the stored reply.
 For unknown input, the else branch acknowledges a missing rule.
 
 This version intentionally matches exact phrases. "what is ai?"
-differs from "what is ai". Optional improvements:
+differs from "what is ai". Optional improvements:  
 - Remove a trailing question mark with .rstrip("?").strip().
 - Add "what is artificial intelligence" as an alias.
 - Add a topic menu and test inputs.
 These changes improve rules but do not train a model.
 Day 2 will improve structure using functions and error handling.
 
-TEST CASES (try each in a single run):
+**TEST CASES (try each in a single run):**  
 Input "HELLO" -> greeting and +1 recognized count.
 Input "   what is ai   " -> fixed AI definition and +1.
 Input "" (press Enter) -> ask for message, no count change.
@@ -1072,69 +1443,131 @@ Input "help" -> available commands and +1.
 Input "quit" -> exits, final count should be 3.
 Test restart: count returns to zero.
 
-Project acceptance:
-[ ] It runs locally without third-party packages.
-[ ] All six cases behave as expected.
-[ ] You can explain every line in your own words.
-[ ] You can add three new questions without copying extra code.
-[ ] You accurately describe this as a rule-based assistant.
+**Project acceptance:**  
+- [ ] It runs locally without third-party packages.
+- [ ] All six cases behave as expected.
+- [ ] You can explain every line in your own words.
+- [ ] You can add three new questions without copying extra code.
+- [ ] You accurately describe this as a rule-based assistant.
 
+<!--
 ======================================================================
-17. EXERCISE SOLUTIONS (READ ONLY AFTER ATTEMPTING)
-======================================================================
+-->
 
-E01
-PYTHON_EXAMPLE
+<a name="section-17"></a>
+
+## 17. EXERCISE SOLUTIONS (READ ONLY AFTER ATTEMPTING)
+
+<!--
+======================================================================
+-->
+
+### E01
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 print("Name: Pranshu")
 print("Learning goal: Applied AI Engineering")
 print("Favorite technology: Python")
-END_PYTHON_EXAMPLE
+```
 
-E02
-PYTHON_EXAMPLE
+<sub>END_PYTHON_EXAMPLE</sub>
+
+
+### E02
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 topic = "AI"
 day = 1
 hours = 8.0
 completed = False
 for value in [topic, day, hours, completed]:
     print(value, type(value))
-END_PYTHON_EXAMPLE
+```
 
-E03
-PYTHON_EXAMPLE
+<sub>END_PYTHON_EXAMPLE</sub>
+
+
+### E03
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 print(int("120") + 30)
 print(str(4.5))
 print("120" + "30")
-END_PYTHON_EXAMPLE
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
 150, 4.5 (as text), 12030. String + concatenates.
 
-E04
-PYTHON_EXAMPLE
+### E04
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 a, b = 17, 5
 print(a + b, a - b, a * b, a / b, a // b, a % b, a ** b)
-END_PYTHON_EXAMPLE
-22 12 85 3.4 3 2 1419857
+```
 
-E05
-PYTHON_INTERACTIVE
+<sub>END_PYTHON_EXAMPLE</sub>
+
+
+```text
+22 12 85 3.4 3 2 1419857
+```
+
+
+### E05
+
+
+<sub>PYTHON_INTERACTIVE</sub>
+
+```python
 first = input("First name: ").strip()
 last = input("Last name: ").strip()
 print(f"Hello, {first} {last}!")
-END_PYTHON_INTERACTIVE
+```
 
-E06
-PYTHON_EXAMPLE
+<sub>END_PYTHON_INTERACTIVE</sub>
+
+
+### E06
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 clean = "  Artificial Intelligence  ".strip()
 print(clean.lower())
 print(len(clean))
 print(clean[:10])
-END_PYTHON_EXAMPLE
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+
+```text
 artificial intelligence
 23
 Artificial
+```
 
-E07
-PYTHON_INTERACTIVE
+
+### E07
+
+
+<sub>PYTHON_INTERACTIVE</sub>
+
+```python
 n = int(input("Enter an integer: "))
 if n > 0:
     print("Positive")
@@ -1142,20 +1575,34 @@ elif n < 0:
     print("Negative")
 else:
     print("Zero")
-END_PYTHON_INTERACTIVE
+```
 
-E08
-PYTHON_INTERACTIVE
+<sub>END_PYTHON_INTERACTIVE</sub>
+
+
+### E08
+
+
+<sub>PYTHON_INTERACTIVE</sub>
+
+```python
 n = int(input("Enter an integer: "))
 if n % 2 == 0:
     print("Even")
 else:
     print("Odd")
-END_PYTHON_INTERACTIVE
+```
+
+<sub>END_PYTHON_INTERACTIVE</sub>
+
 Test: 0 (Even), -3 (Odd), -4 (Even).
 
-E09
-PYTHON_INTERACTIVE
+### E09
+
+
+<sub>PYTHON_INTERACTIVE</sub>
+
+```python
 score = int(input("Score: "))
 if score < 0 or score > 100:
     print("Invalid score")
@@ -1169,27 +1616,52 @@ elif score >= 40:
     print("D")
 else:
     print("F")
-END_PYTHON_INTERACTIVE
+```
+
+<sub>END_PYTHON_INTERACTIVE</sub>
+
 Boundary tests: -1 invalid, 0 F, 40 D, 60 C, 75 B, 90 A, 101 invalid.
 
-E10
-PYTHON_INTERACTIVE
+### E10
+
+
+<sub>PYTHON_INTERACTIVE</sub>
+
+```python
 n = int(input("Number: "))
 for i in range(1, 11):
     print(f"{n} x {i} = {n * i}")
-END_PYTHON_INTERACTIVE
+```
 
-E11
-PYTHON_EXAMPLE
+<sub>END_PYTHON_INTERACTIVE</sub>
+
+
+### E11
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 total = 0
 for i in range(1, 101):
     total += i
 print(total)
-END_PYTHON_EXAMPLE
-5050
+```
 
-E12
-PYTHON_EXAMPLE
+<sub>END_PYTHON_EXAMPLE</sub>
+
+
+```text
+5050
+```
+
+
+### E12
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 scores = [75, 80, 60, 90, 85]
 print(sum(scores) / len(scores))
 print(max(scores))
@@ -1199,131 +1671,201 @@ for score in scores:
     if score >= 75:
         count += 1
 print(count)
-END_PYTHON_EXAMPLE
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
 78.0, 90, 5 (count after adding 88).
 
-E13
-PYTHON_EXAMPLE
+### E13
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 topics = ["AI", "ML", "AI", "DL", "ML"]
 print(sorted(set(topics)))
-END_PYTHON_EXAMPLE
-['AI', 'DL', 'ML']
+```
 
-E14
-PYTHON_EXAMPLE
+<sub>END_PYTHON_EXAMPLE</sub>
+
+
+```text
+['AI', 'DL', 'ML']
+```
+
+
+### E14
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 student = {"name": "Pranshu", "marks": [70, 80, 90]}
 student["average"] = sum(student["marks"]) / len(student["marks"])
 for key, value in student.items():
     print(key, ":", value)
-END_PYTHON_EXAMPLE
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+
+```text
 name : Pranshu
 marks : [70, 80, 90]
 average : 80.0
+```
 
-E15
-PYTHON_EXAMPLE
+
+### E15
+
+
+<sub>PYTHON_EXAMPLE</sub>
+
+```python
 print([n ** 2 for n in range(1, 21) if n % 2 == 0])
 print({word: len(word) for word in ["AI", "ML", "Python"]})
-END_PYTHON_EXAMPLE
+```
+
+<sub>END_PYTHON_EXAMPLE</sub>
+
+
+```text
 [4, 16, 36, 64, 100, 144, 196, 256, 324, 400]
+```
+
 {'AI': 2, 'ML': 2, 'Python': 6}
 
+<!--
 ======================================================================
-18. INTERVIEW QUESTIONS AND FINAL SELF-ASSESSMENT
-======================================================================
+-->
 
-01. What is AI?
+<a name="section-18"></a>
+
+## 18. INTERVIEW QUESTIONS AND FINAL SELF-ASSESSMENT
+
+<!--
+======================================================================
+-->
+
+#### 01. What is AI?
+
 A field concerned with building systems for tasks associated with
 intelligence, including reasoning, perception, learning and planning.
 
-02. What is the difference between AI and ML?
+#### 02. What is the difference between AI and ML?
+
 AI is broader. ML learns models from data. AI also includes search,
 logic and other methods that do not require model training.
 
-03. Is data science a subset of AI?
+#### 03. Is data science a subset of AI?
+
 Not simply. Data science overlaps with AI/ML and also includes
 statistics, visualization and other non-AI analysis.
 
-04. What is deep learning?
+#### 04. What is deep learning?
+
 Machine learning that uses neural networks with multiple layers.
 
-05. What is a label?
+#### 05. What is a label?
+
 The target value associated with a supervised learning example.
 
-06. What is training vs inference?
+#### 06. What is training vs inference?
+
 Training estimates model parameters; inference uses a trained model
 to produce an output for input data.
 
-07. What is generative AI?
+#### 07. What is generative AI?
+
 AI models that can produce samples/content, e.g. text or images.
 
-08. Are all chatbots agents? Are all AI systems ML?
+#### 08. Are all chatbots agents? Are all AI systems ML?
+
 No to both. Agents use goal-directed decisions/tools; chatbots can
 simply reply. Some AI systems use rules/search rather than ML.
 
-09. What are supervised and unsupervised learning?
+#### 09. What are supervised and unsupervised learning?
+
 Supervised fits target-labeled examples; unsupervised finds structure
 without the target labels used in supervised learning.
 
-10. What is overfitting?
+#### 10. What is overfitting?
+
 A model represents properties of the training data too specifically
 and does poorly on new examples.
 
-11. Why is AI evaluation necessary?
+#### 11. Why is AI evaluation necessary?
+
 Outputs may be wrong, biased or unsafe; evaluation measures task
 performance and identifies failure modes.
 
-12. Is Python compiled or interpreted?
+#### 12. Is Python compiled or interpreted?
+
 CPython generally compiles source into bytecode that is executed
 by its interpreter; implementations differ.
 
-13. What does dynamically typed mean?
+#### 13. What does dynamically typed mean?
+
 Types are properties of objects; names can refer to objects of
 different types over time.
 
-14. Difference between = and ==?
+#### 14. Difference between = and ==?
+
 = assigns a value to a name/target; == compares values for equality.
 
-15. List vs tuple?
+#### 15. List vs tuple?
+
 A list is mutable; a tuple does not allow changing its elements.
 
-16. Set vs dictionary?
+#### 16. Set vs dictionary?
+
 Set stores unique hashable items; dict maps unique hashable keys
 to associated values.
 
-17. Difference between / and //?
+#### 17. Difference between / and //?
+
 True division and floor division; // rounds towards negative infinity.
 
-18. What is slicing?
+#### 18. What is slicing?
+
 Extract a sequence segment or subsequence with [start:stop:step].
 
-19. What is range(1, 5)?
+#### 19. What is range(1, 5)?
+
 An iterable range containing 1, 2, 3, 4, excluding 5.
 
-20. What is a list comprehension?
+#### 20. What is a list comprehension?
+
 A compact expression for constructing a list by iteration and
 optional filtering.
 
-21. What are break and continue?
+#### 21. What are break and continue?
+
 Break exits the nearest loop; continue skips to its next iteration.
 
-22. What is a hallucination in generative AI?
+#### 22. What is a hallucination in generative AI?
+
 Generated content that is unsupported or incorrect, despite perhaps
 being plausible.
 
-23. Is our rule-based chatbot machine learning?
+#### 23. Is our rule-based chatbot machine learning?
+
 No. We wrote its response rules manually. No fitting or training
 occurred.
 
-24. What is BFS?
+#### 24. What is BFS?
+
 Breadth-first search explores by levels and finds a fewest-edge
 path in a reachable unweighted graph.
 
-25. What is responsible AI?
+#### 25. What is responsible AI?
+
 Designing, evaluating and operating AI with attention to safety,
 fairness, accuracy, privacy, transparency and accountability.
 
-CLOSED-NOTES QUIZ (10 points each; answer before checking).
+### CLOSED-NOTES QUIZ (10 points each; answer before checking).
+
 1. Give one example of a non-learning AI method.
 2. Describe training and inference in one sentence each.
 3. Is AGI an agreed, established capability classification for
@@ -1336,7 +1878,7 @@ CLOSED-NOTES QUIZ (10 points each; answer before checking).
 9. Write an if statement to check an even integer.
 10. Explain why AI Buddy cannot answer every question.
 
-Answer key:
+**Answer key:**  
 1. Rule-based system, logical reasoning or graph search.
 2. Training fits a model using data; inference uses it for an output.
 3. No; definitions differ and general intelligence is not established
@@ -1345,7 +1887,8 @@ Answer key:
 9. if n % 2 == 0: followed by an indented statement.
 10. It matches a finite collection of explicitly programmed responses.
 
-Daily score /100 (self-assess honestly):
+### Daily score /100 (self-assess honestly):
+
 - Theory and vocabulary: 20
 - Independent coding ability: 30
 - Exercise and project completion: 20
@@ -1354,11 +1897,19 @@ Daily score /100 (self-assess honestly):
 Aim for 80+ overall; repeat trouble spots before moving on.
 The quiz is a separate knowledge check, not this weighted score.
 
+<!--
 ======================================================================
-19. REVISION, GITHUB DELIVERABLES AND REFERENCES
-======================================================================
+-->
 
-Five-minute recap:
+<a name="section-19"></a>
+
+## 19. REVISION, GITHUB DELIVERABLES AND REFERENCES
+
+<!--
+======================================================================
+-->
+
+**Five-minute recap:**  
 AI is a broad field, ML learns patterns, DL is a neural-network
 subset of ML, and data science overlaps with these fields.
 Learning can be supervised, unsupervised, self-supervised or
@@ -1374,7 +1925,9 @@ Strings are immutable; slicing stop is excluded.
 Comprehensions construct collections compactly.
 Test assumptions, protect private information and document limits.
 
-Suggested GitHub layout:
+**Suggested GitHub layout:**  
+
+```text
 AI-Engineering-Journey-2027/
   README.md
   .gitignore
@@ -1385,13 +1938,19 @@ AI-Engineering-Journey-2027/
       exercise_01.py ... exercise_15.py
     rule_based_assistant.py
     python_fundamentals.ipynb (optional)
+```
 
-Create .gitignore at repository root (plain text named .gitignore):
+
+**Create .gitignore at repository root (plain text named .gitignore):**  
+
+```text
 .venv/
 __pycache__/
 *.pyc
 .env
 .ipynb_checkpoints/
+```
+
 Do not commit credentials or private data. A GitHub repository is
 not needed to run code offline. To create a local repository, from
 the root use git init if not already a repository. Use git status
@@ -1404,40 +1963,48 @@ using its instructions; push only after reviewing the content.
 You can also add the .txt file using GitHub's web upload interface.
 We are not creating or pushing any remote repository automatically.
 
-DAY 1 COMPLETION CHECKLIST
-[ ] Explain AI vs ML vs DL and data science without notes.
-[ ] Explain rules vs learning, classification vs generation.
-[ ] Explain limits, hallucinations, responsible use and agent basics.
-[ ] Run a Python file or notebook.
-[ ] Define and use variables/types, operators, input/output.
-[ ] Use conditions, for/while loops and collection operations.
-[ ] Complete 15 practice exercises independently.
-[ ] Build and test AI Buddy.
-[ ] Check answers and identify concepts to revise.
-[ ] Save notes + code in your repository.
-[ ] Tell your teacher your score and questions before Day 2.
+### DAY 1 COMPLETION CHECKLIST
 
-OPTIONAL EXTRA LEARNING (not required to complete today)
-Official Python tutorial: https://docs.python.org/3/tutorial/
-Python data structures:
-https://docs.python.org/3/tutorial/datastructures.html
-Python control flow:
-https://docs.python.org/3/tutorial/controlflow.html
-VS Code Python tutorial:
-https://code.visualstudio.com/docs/python/python-tutorial
-Google ML Crash Course:
-https://developers.google.com/machine-learning/crash-course/
-Jupyter: https://jupyter.org/
-GitHub Git basics:
-https://docs.github.com/en/get-started/learning-to-code/getting-started-with-git
-Use ML Crash Course as a preview only; the mathematics and ML
+- [ ] Explain AI vs ML vs DL and data science without notes.
+- [ ] Explain rules vs learning, classification vs generation.
+- [ ] Explain limits, hallucinations, responsible use and agent basics.
+- [ ] Run a Python file or notebook.
+- [ ] Define and use variables/types, operators, input/output.
+- [ ] Use conditions, for/while loops and collection operations.
+- [ ] Complete 15 practice exercises independently.
+- [ ] Build and test AI Buddy.
+- [ ] Check answers and identify concepts to revise.
+- [ ] Save notes + code in your repository.
+- [ ] Tell your teacher your score and questions before Day 2.
+
+### OPTIONAL EXTRA LEARNING (not required to complete today)
+
+Official Python tutorial: https://docs.python.org/3/tutorial/  
+Python data structures:  
+https://docs.python.org/3/tutorial/datastructures.html  
+Python control flow:  
+https://docs.python.org/3/tutorial/controlflow.html  
+VS Code Python tutorial:  
+https://code.visualstudio.com/docs/python/python-tutorial  
+Google ML Crash Course:  
+https://developers.google.com/machine-learning/crash-course/  
+Jupyter: https://jupyter.org/  
+GitHub Git basics:  
+https://docs.github.com/en/get-started/learning-to-code/getting-started-with-git  
+Use ML Crash Course as a preview only; the mathematics and ML  
 labs are scheduled for later days. Online resources require internet.
 
-NEXT DAY
+### NEXT DAY
+
 Day 2: Functions, packages, error handling, files, OOP, testing and
 other advanced Python foundations. Before beginning we will review
 types, conditionals, loops, collections and Day 1's assistant.
 
+<!--
 ======================================================================
-END OF DAY 01
+-->
+## END OF DAY 01
+
+<!--
 ======================================================================
+-->

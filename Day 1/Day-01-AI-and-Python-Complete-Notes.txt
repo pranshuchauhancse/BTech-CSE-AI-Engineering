@@ -130,6 +130,8 @@ experience. An image classifier can also learn patterns from labeled
 examples. The comparison is only an analogy: a model does not learn
 or understand in exactly the same way as a human child.
 
+![Cat and dog example for learning from labeled examples](../Assests/cat-dog-classification.png)
+
 Intelligence is a broad idea involving abilities such as learning,
 reasoning, adapting, solving problems and making decisions.
 Artificial Intelligence (AI) is a field of computer science that
@@ -160,6 +162,8 @@ model processes new data and predicts an output.
     TRADITIONAL: data + rules -> program -> result
     ML TRAINING: examples + labels -> algorithm -> fitted model
     ML INFERENCE: new example -> fitted model -> prediction
+
+![Traditional programming and machine-learning training and prediction](../Assests/traditional-programming-vs-machine-learning.png)
 
 A fixed rule can be the better solution when a reliable rule already
 exists. You do not need a model for everything.
@@ -243,6 +247,9 @@ Data Science = an overlapping field concerned with collecting,
     |   |  +------------------------------------------+  | |
     |   +------------------------------------------------+ |
     +------------------------------------------------------+
+
+![Artificial intelligence, machine learning and deep learning hierarchy](../Assests/ai-ml-deep-learning-hierarchy.png)
+
     Data science overlaps with ML and includes non-AI analysis.
 
 Core vocabulary:

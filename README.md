@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🚀 PROJECT AI 2027
+#  AI
 
 ## The Ultimate 31-Day AI Engineering Bootcamp
 
@@ -1777,7 +1777,7 @@ Future specialization tracks, not mandatory January deliverables:
 
 <div align="center">
 
-## PROJECT AI 2027
+##  AI
 
 **1 January – 31 January 2027**
 
